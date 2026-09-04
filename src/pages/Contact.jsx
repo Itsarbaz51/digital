@@ -8,7 +8,45 @@ import phoneIcon from '../assets/images/icons/phone-icon.png';
 import emailIcon from '../assets/images/icons/email-icon.png';
 import locationIcon from '../assets/images/icons/location-icon.png';
 import axios from 'axios';
-
+import SchemaMarkup from '../components/SchemaMarkup';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ContactPage',
+      '@id': 'https://omenterprisesjpr.com/contact/#webpage',
+      url: 'https://omenterprisesjpr.com/contact',
+      name: 'Contact Digi Mitra Enterprises',
+      description:
+        'Contact Digi Mitra Enterprises for digital marketing, SEO, Google Ads, social media marketing, website development, branding, and digital growth solutions.',
+      isPartOf: {
+        '@id': 'https://omenterprisesjpr.com/#website',
+      },
+    },
+    {
+      '@type': 'Organization',
+      '@id': 'https://omenterprisesjpr.com/#organization',
+      name: 'Digi Mitra Enterprises',
+      url: 'https://omenterprisesjpr.com/',
+      telephone: ['+91 9460921962', '+91 7733999060'],
+      email: 'omenterprises.jaipurdigital@gmail.com',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://omenterprisesjpr.com/logo.png',
+      },
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          telephone: '+91 9460921962',
+          contactType: 'customer service',
+          email: 'omenterprises.jaipurdigital@gmail.com',
+          areaServed: 'IN',
+          availableLanguage: ['English', 'Hindi'],
+        },
+      ],
+    },
+  ],
+};
 export const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -94,6 +132,7 @@ export const Contact = () => {
 
   return (
     <PageTransition>
+      <SchemaMarkup schema={schema} />
       {/* 1. Top Banner */}
       <section className="bg-[#c5a059] py-16 sm:py-20 text-center relative overflow-hidden">
         {/* Decorative pattern overlay */}

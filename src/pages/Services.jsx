@@ -17,8 +17,23 @@ import {
   PROCESS_STEPS,
   TRUSTED_BRANDS,
 } from '../data/portfolioData';
+import SchemaMarkup from '../components/SchemaMarkup';
 
 export const Services = () => {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Digital Marketing Services',
+    description:
+      'Professional digital marketing services to help businesses strengthen their online presence, attract customers, and achieve measurable growth.',
+    url: 'https://omenterprisesjpr.com/services',
+    provider: {
+      '@type': 'Organization',
+      name: 'OM Enterprises',
+      url: 'https://omenterprisesjpr.com',
+    },
+  };
+
   const [activeCategory, setActiveCategory] = useState('All');
 
   // Filter services by active category
@@ -33,6 +48,7 @@ export const Services = () => {
 
   return (
     <PageTransition>
+      <SchemaMarkup schema={schema} />
       {/* 1. Hero Banner */}
       <section className="bg-[#c5a059] py-16 sm:py-20 text-center relative overflow-hidden">
         {/* Decorative pattern overlay */}
@@ -45,15 +61,14 @@ export const Services = () => {
 
           {/* Subtitle */}
           <p className="text-white/90 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed font-normal">
-            Discover how we help businesses strengthen their online presence, attract more customers, and achieve measurable growth through innovative digital marketing solutions.
+            Discover how we help businesses strengthen their online presence, attract more
+            customers, and achieve measurable growth through innovative digital marketing solutions.
           </p>
         </div>
       </section>
-
       {/* 2. Featured Services Filter & Grid Section */}
       <section className="bg-white py-16 sm:py-24">
         <div className="container-custom">
-          
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
             <span className="block text-xs sm:text-sm font-extrabold tracking-widest text-slate-800 uppercase">
@@ -85,17 +100,18 @@ export const Services = () => {
           </div>
 
           {/* Project Cards Grid */}
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
+          <motion.div
+            layout
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8"
+          >
             <AnimatePresence>
               {filteredProjects.map((project, index) => (
                 <PortfolioCard key={project.id} project={project} index={index} />
               ))}
             </AnimatePresence>
           </motion.div>
-
         </div>
       </section>
-
       {/* 3. Portfolio Statistics Banner */}
       <section className="bg-gradient-to-r from-[#0a1c72] via-[#0f2bb1] to-[#0a1c72] py-20 text-white relative overflow-hidden">
         {/* Soft Ambient Shapes */}
@@ -120,7 +136,6 @@ export const Services = () => {
           </div>
         </div>
       </section>
-
       {/* 4. Our Process Section */}
       <section className="bg-[#f8fafc] py-20 sm:py-28 relative">
         <div className="container-custom relative z-10">
@@ -132,7 +147,8 @@ export const Services = () => {
               Our Proven Digital Strategy Process
             </h2>
             <p className="text-slate-500 text-xs sm:text-sm leading-relaxed max-w-2xl mx-auto font-normal">
-              A systematic 4-step workflow engineered to analyze your target market, execute high-converting digital campaigns, and drive sustainable business growth.
+              A systematic 4-step workflow engineered to analyze your target market, execute
+              high-converting digital campaigns, and drive sustainable business growth.
             </p>
           </div>
 
@@ -143,10 +159,8 @@ export const Services = () => {
           </div>
         </div>
       </section>
-
       {/* 5. Client Testimonials Slider */}
       <TestimonialSlider />
-
       {/* 6. Trusted Brands Showcase */}
       <section className="bg-white py-16 border-t border-slate-100 relative">
         <div className="container-custom text-center">
@@ -166,7 +180,6 @@ export const Services = () => {
           </div>
         </div>
       </section>
-
       {/* 7. Call To Action Banner */}
       <section
         className="relative bg-cover bg-center bg-no-repeat pt-16 sm:pt-20 pb-28 sm:pb-36 overflow-hidden"
@@ -174,7 +187,6 @@ export const Services = () => {
       >
         <div className="container-custom relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            
             {/* Left Content Area */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -189,7 +201,8 @@ export const Services = () => {
               </h2>
 
               <p className="text-[#e2e8f0] text-xs sm:text-sm leading-relaxed font-normal max-w-md">
-                Ready to grow your business with modern digital solutions? Partner with our team of experts today.
+                Ready to grow your business with modern digital solutions? Partner with our team of
+                experts today.
               </p>
             </motion.div>
 
@@ -233,7 +246,6 @@ export const Services = () => {
                 />
               </motion.div>
             </motion.div>
-
           </div>
         </div>
       </section>

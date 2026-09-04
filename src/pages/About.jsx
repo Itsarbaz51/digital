@@ -15,7 +15,38 @@ import fullTransparencyIcon from '../assets/images/icons/full-transparency.png';
 import bigDataIcon from '../assets/images/icons/big-data.png';
 import liveSupportIcon from '../assets/images/icons/live-support.png';
 import networkMonitoringIcon from '../assets/images/icons/network-monitoring.png';
-
+import SchemaMarkup from '../components/SchemaMarkup';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      '@id': 'https://omenterprisesjpr.com/about/#webpage',
+      url: 'https://omenterprisesjpr.com/about',
+      name: 'About Digi Mitra Enterprises',
+      description:
+        'Learn about Digi Mitra Enterprises, a results-driven digital marketing agency providing SEO, Google Ads, social media marketing, website development, branding, and digital growth solutions.',
+      isPartOf: {
+        '@id': 'https://omenterprisesjpr.com/#website',
+      },
+      about: {
+        '@id': 'https://omenterprisesjpr.com/#organization',
+      },
+    },
+    {
+      '@type': 'Organization',
+      '@id': 'https://omenterprisesjpr.com/#organization',
+      name: 'Digi Mitra Enterprises',
+      url: 'https://omenterprisesjpr.com/',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://omenterprisesjpr.com/logo.png',
+      },
+      description:
+        'Results-driven digital marketing agency helping businesses grow through SEO, Google Ads, social media marketing, website development, branding, and data-driven digital strategies.',
+    },
+  ],
+};
 const WHY_BEST_CARDS = [
   {
     id: 1,
@@ -121,6 +152,7 @@ const TIMELINE_DATA = [
 export const About = () => {
   return (
     <PageTransition>
+      <SchemaMarkup schema={schema} />
       {/* 1. Top Banner */}
       <section className="bg-[#c5a059] py-16 sm:py-20 text-center relative overflow-hidden">
         {/* Decorative pattern overlay */}
@@ -136,7 +168,6 @@ export const About = () => {
       <section className="bg-white py-16 sm:py-24">
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-
             {/* Left Column: Text & Content */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -156,8 +187,15 @@ export const About = () => {
 
               {/* Description Body Text */}
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal">
-                We are a results-driven digital marketing agency dedicated to helping businesses build a strong online presence and achieve sustainable growth. From SEO and Google Ads to Social Media Marketing, Website Development, and Branding, we create customized strategies that attract the right audience, generate quality leads, and maximize your return on investment.
-                Our experienced team combines creativity, technology, and data-driven insights to deliver measurable results. We believe in building long-term partnerships by providing transparent communication, innovative solutions, and exceptional service that helps businesses stay ahead in today's competitive digital landscape.
+                We are a results-driven digital marketing agency dedicated to helping businesses
+                build a strong online presence and achieve sustainable growth. From SEO and Google
+                Ads to Social Media Marketing, Website Development, and Branding, we create
+                customized strategies that attract the right audience, generate quality leads, and
+                maximize your return on investment. Our experienced team combines creativity,
+                technology, and data-driven insights to deliver measurable results. We believe in
+                building long-term partnerships by providing transparent communication, innovative
+                solutions, and exceptional service that helps businesses stay ahead in today's
+                competitive digital landscape.
               </p>
 
               {/* Button */}
@@ -190,14 +228,12 @@ export const About = () => {
                 />
               </div>
             </motion.div>
-
           </div>
         </div>
       </section>
 
       {/* 3. Parallax Scroll Section: Why We Are The Best */}
       <section className="relative bg-white pb-20 sm:pb-28">
-
         {/* Fixed Parallax Header Banner */}
         <div
           className="relative py-24 sm:py-32 bg-cover bg-center bg-no-repeat bg-fixed text-center overflow-hidden"
@@ -214,7 +250,9 @@ export const About = () => {
               Why Businesses Choose Us for Digital Marketing Success
             </h2>
             <p className="text-white text-xs sm:text-sm leading-relaxed max-w-xl mx-auto font-medium drop-shadow-sm">
-              We deliver result-driven digital marketing solutions that help businesses increase visibility, attract qualified leads, and achieve sustainable growth through proven strategies and measurable performance.
+              We deliver result-driven digital marketing solutions that help businesses increase
+              visibility, attract qualified leads, and achieve sustainable growth through proven
+              strategies and measurable performance.
             </p>
           </div>
         </div>
@@ -242,9 +280,7 @@ export const About = () => {
                     }}
                   />
                 </div>
-                <h3 className="text-lg font-bold text-slate-900 tracking-tight">
-                  {card.title}
-                </h3>
+                <h3 className="text-lg font-bold text-slate-900 tracking-tight">{card.title}</h3>
                 <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
                   {card.description}
                 </p>
@@ -252,14 +288,12 @@ export const About = () => {
             ))}
           </div>
         </div>
-
       </section>
 
       {/* 4. Client's Success & Future Growth Section */}
       <section className="bg-white py-16 sm:py-24 relative">
         <div className="container-custom relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-stretch">
-
             {/* Left Column: Goal Illustration Graphic */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -298,7 +332,10 @@ export const About = () => {
               </h2>
 
               <p className="text-slate-600 text-sm leading-relaxed">
-                We partner with businesses to create result-driven digital marketing strategies that increase brand visibility, generate quality leads, and drive sustainable growth. Our focus is to deliver measurable results while building long-term relationships based on trust, innovation, and performance.
+                We partner with businesses to create result-driven digital marketing strategies that
+                increase brand visibility, generate quality leads, and drive sustainable growth. Our
+                focus is to deliver measurable results while building long-term relationships based
+                on trust, innovation, and performance.
               </p>
 
               {/* 2x2 Pillars Grid */}
@@ -306,9 +343,7 @@ export const About = () => {
                 {REASONS_LIST.map((item) => (
                   <div key={item.num} className="space-y-1.5">
                     <h4 className="text-base font-bold text-slate-900 flex items-center">
-                      <span className="text-[#c5a059] font-extrabold mr-1.5">
-                        {item.num}
-                      </span>
+                      <span className="text-[#c5a059] font-extrabold mr-1.5">{item.num}</span>
                       <span>{item.title}</span>
                     </h4>
                     <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
@@ -318,14 +353,12 @@ export const About = () => {
                 ))}
               </div>
             </motion.div>
-
           </div>
         </div>
       </section>
 
       {/* 5. Company Journey Timeline Section */}
       <section className="bg-[#f4f6f8] pb-20 sm:pb-28 relative overflow-hidden">
-
         {/* Wavy White Background Header Block */}
         <div
           className="bg-white bg-cover bg-bottom bg-no-repeat pt-12 pb-16 text-center px-4 relative z-10"
@@ -355,7 +388,6 @@ export const About = () => {
         {/* Central Vertical Timeline Items */}
         <div className="container-custom relative z-10 pt-6 sm:pt-10">
           <div className="relative max-w-4xl mx-auto">
-
             {/* Center Vertical Axis Line */}
             <motion.div
               initial={{ scaleY: 0 }}
@@ -460,7 +492,6 @@ export const About = () => {
             </div>
           </div>
         </div>
-
       </section>
 
       {/* 6. Call To Action Section (Boost Rankings Upto 500%) */}
@@ -470,7 +501,6 @@ export const About = () => {
       >
         <div className="container-custom relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-
             {/* Left Content Area: Title & Subtext */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -480,12 +510,13 @@ export const About = () => {
               className="lg:col-span-6 space-y-4 text-left"
             >
               <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-white tracking-tight leading-[1.15] drop-shadow-sm">
-                Let's Take Your Business   <br className="hidden sm:inline" />
+                Let's Take Your Business <br className="hidden sm:inline" />
                 to the Next Level
               </h2>
 
               <p className="text-white/90 text-xs sm:text-sm leading-relaxed font-normal max-w-md">
-                From SEO and Google Ads to Social Media Marketing and Website Development, we help businesses build a stronger online presence and achieve measurable results.
+                From SEO and Google Ads to Social Media Marketing and Website Development, we help
+                businesses build a stronger online presence and achieve measurable results.
               </p>
             </motion.div>
 
@@ -529,7 +560,6 @@ export const About = () => {
                 />
               </motion.div>
             </motion.div>
-
           </div>
         </div>
       </section>

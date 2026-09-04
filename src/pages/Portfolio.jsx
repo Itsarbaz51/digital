@@ -39,7 +39,35 @@ import semCodeImg from '../assets/images/services/service-sem-code.jpg';
 
 import aboutCtaBg from '../assets/images/about/about-cta-bg.jpg';
 import aboutCtaRocket from '../assets/images/about/about-cta-rocket.png';
-
+import SchemaMarkup from '../components/SchemaMarkup';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': 'https://omenterprisesjpr.com/portfolio/#webpage',
+      url: 'https://omenterprisesjpr.com/portfolio',
+      name: 'Digital Marketing Portfolio | Digi Mitra Enterprises',
+      description:
+        'Explore successful digital marketing projects, website development, SEO campaigns, Google Ads campaigns, social media marketing, branding, and web applications delivered by Digi Mitra Enterprises.',
+      isPartOf: {
+        '@id': 'https://omenterprisesjpr.com/#website',
+      },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': 'https://omenterprisesjpr.com/portfolio/#projects',
+      name: 'Digi Mitra Enterprises Portfolio Projects',
+      numberOfItems: PROJECTS_DATA.length,
+      itemListElement: PROJECTS_DATA.map((project, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: project.name,
+        description: project.summary,
+      })),
+    },
+  ],
+};
 // Portfolio Categories
 const PORTFOLIO_CATEGORIES = [
   'All',
@@ -281,6 +309,7 @@ export const Portfolio = () => {
 
   return (
     <PageTransition>
+      <SchemaMarkup schema={schema} />
       {/* 1. Hero Section */}
       <section className="bg-[#c5a059] py-16 sm:py-24 text-center relative overflow-hidden">
         {/* Decorative pattern overlay */}
